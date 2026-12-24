@@ -16,8 +16,10 @@
 #   sudo MPF_DOMAIN=mqtt.example.com bash install.sh      # with a domain
 #   sudo MPF_VERSION=v0.1.0 bash install.sh               # pin a version
 #
-# After install: edit /etc/mpf/server.yaml (Supabase JWKS URL + admin
-# emails), then `systemctl restart mpf-server`. See README.md.
+# After install: re-run with MPF_SUPABASE_URL / MPF_SUPABASE_ANON_KEY /
+# MPF_ADMIN_EMAILS to wire up console signup/login (idempotent, safe).
+# No cloud account credentials are ever configured in server.yaml — every
+# cloud runs on tenant credentials entered in the console. See README.md.
 
 set -euo pipefail
 
@@ -396,16 +398,22 @@ auth:
   # Console admin emails (Supabase JWT email claim). Enables /api/v1/admin/*.
   admin_emails: ${ADMIN_YAML}
 
-# Cloud providers. Tenant-credential clouds (azure / gcp / ovh / yandex)
-# work out of the box — tenants enter their own credentials in the console.
-# Platform-credential clouds (aliyun / tencent / huawei / aws / volcengine)
-# need a platform-side sub-account configured here, see README.md.
+# Cloud providers. Every cloud runs on TENANT credentials — users enter their
+# own AK/SK (or OAuth / API tokens) in the console; no account credentials go
+# in this file. Each section below is only an enable switch (a provider must
+# be listed here to appear in the console); you may optionally tune defaults
+# (default_image_id / default_instance_type / region) per provider.
 providers:
   mock: {}
-  # aliyun:
-  #   access_key_id: "LTAI..."
-  #   access_key_secret: "..."
-  #   region: "cn-hangzhou"
+  aliyun: {}
+  tencent: {}
+  aws: {}
+  gcp: {}
+  huawei: {}
+  azure: {}
+  ovh: {}
+  yandex: {}
+  volcengine: {}
 
 agent:
   broker_public: "ssl://${BROKER_HOST}:8883"

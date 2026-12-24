@@ -72,12 +72,9 @@ Three layers: encrypted transport, least privilege, and resource ownership.
 
 ## Supported Clouds
 
-All nine providers run on your own cloud credentials (AK/SK) — no platform-managed account anywhere:
+Alibaba Cloud, Tencent Cloud, Huawei Cloud, Volcengine, AWS, Azure, GCP, OVH Cloud, Yandex Cloud — all nine providers work **out of the box** on tenant-owned credentials: users enter their own AK/SK (or one-click authorization) in the console under "Cloud Accounts", and gateways are created inside the user's own cloud account.
 
-| Where you enter cloud credentials | Providers |
-|---|---|
-| Console, per tenant (each user brings their own cloud sub-account AK/SK) | Azure, GCP, OVH Cloud, Yandex Cloud |
-| `server.yaml` `providers:` (operator-level, still your own cloud account) | Alibaba Cloud, Tencent Cloud, Huawei Cloud, AWS, Volcengine |
+**Deployers never configure cloud account credentials in `server.yaml`** — cloud credentials are entered only by tenants in the console, and the installer enables all nine providers. See [Cloud account credentials](docs/help/en/credentials.md) for per-provider authorization prep.
 
 ## Self-Host Deployment
 
