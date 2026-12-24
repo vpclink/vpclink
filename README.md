@@ -27,7 +27,7 @@ VPCLink connects VPCs across cloud providers over encrypted WireGuard tunnels �
         ▲
         │ MQTT over TLS (management channel only)
 ┌───────┴────────────────────────────────────────────────────────────────┐
-│ mpf-server (control plane) + PostgreSQL + mosquitto                    │
+│ mpf-server (control plane) + PostgreSQL + EMQX 5.8                     │
 │ Console SPA embedded in a single Go binary                             │
 └────────────────────────────────────────────────────────────────────────┘
 ```
@@ -47,10 +47,10 @@ sudo MPF_DOMAIN=mqtt.example.com bash install.sh
 
 The installer does all of this for you:
 
-1. Installs **PostgreSQL** and **mosquitto** via apt
+1. Installs **PostgreSQL** via apt and **EMQX 5.8** (the same MQTT broker stack as production)
 2. Creates the `mpf` database and role, writes the DSN + master key to `/etc/mpf/`
 3. Generates a **self-signed CA + MQTT server certificate** (`/etc/mpf/certs/`)
-4. Configures **mosquitto**: TLS `8883` for gateway agents, loopback `1883` for the control plane, per-gateway credentials + tenant-scoped ACL
+4. Configures **EMQX**: TLS `8883` for gateway agents, loopback `1883` for the control plane, dashboard API loopback-only; per-gateway credentials are provisioned by mpf-server via the EMQX Management API
 5. Downloads **mpf-server / mpf-agent** binaries (GitHub Releases primary, mirror fallback, sha256 verified) to `/usr/local/bin/`
 6. Renders `/etc/mpf/server.yaml`, installs and starts the **systemd** service
 7. Sets up a **daily `pg_dump` backup** (7-day retention) in `/etc/cron.d/mpf-backup`
