@@ -1,1 +1,286 @@
-IyEvdXNyL2Jpbi9lbnYgYmFzaAojIFZQQ0xpbmsgc2VsZi1ob3N0ZWQgaW5zdGFsbGVyIChzdGFnZS0xIG9wZW4tc291cmNlIHJlbGVhc2UpLgojCiMgSW5zdGFsbHMgdGhlIFZQQ0xpbmsgY29udHJvbCBwbGFuZSAobXBmLXNlcnZlcikgb24gYSBmcmVzaCBEZWJpYW4gMTIgLwojIFVidW50dSAyMi4wNCsgYW1kNjQgaG9zdDoKIyAgIC0gUG9zdGdyZVNRTCAoZGVmYXVsdCBzdG9yYWdlIGRyaXZlciDigJQgc2FtZSBjb2RlIHBhdGggYXMgcHJvZHVjdGlvbikKIyAgIC0gbW9zcXVpdHRvIE1RVFQgYnJva2VyIChUTFMgODg4MyBmb3IgZ2F0ZXdheSBhZ2VudHMsIGxvb3BiYWNrIDE4ODMpCiMgICAtIHNlbGYtc2lnbmVkIENBICsgc2VydmVyIGNlcnRpZmljYXRlIChhZ2VudHMgdHJ1c3QgaXQgdmlhIGJvb3RzdHJhcDsKIyAgICAgTEUgY2VydGlmaWNhdGVzIGNhbiByZXBsYWNlIGl0IGxhdGVyIGlmIHlvdSBoYXZlIGEgZG9tYWluKQojICAgLSBzeXN0ZW1kIHNlcnZpY2UgKyBkYWlseSBwZ19kdW1wIGJhY2t1cCAoNy1kYXkgcmV0ZW50aW9uKQojCiMgVXNhZ2U6CiMgICBzdWRvIGJhc2ggaW5zdGFsbC5zaCAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAjIGF1dG8tZGV0ZWN0IHB1YmxpYyBJUAojICAgc3VkbyBNUEZfRE9NQUlOPW1xdHQuZXhhbXBsZS5jb20gYmFzaCBpbnN0YWxsLnNoICAgICAgIyB3aXRoIGEgZG9tYWluCiMgICBzdWRvIE1QRl9WRVJTSU9OPXYwLjEuMCBiYXNoIGluc3RhbGwuc2ggICAgICAgICAgICAgICAjIHBpbiBhIHZlcnNpb24KIwojIEFmdGVyIGluc3RhbGw6IGVkaXQgL2V0Yy9tcGYvc2VydmVyLnlhbWwgKFN1cGFiYXNlIEpXS1MgVVJMICsgYWRtaW4KIyBlbWFpbHMpLCB0aGVuIGBzeXN0ZW1jdGwgcmVzdGFydCBtcGYtc2VydmVyYC4gU2VlIFJFQURNRS5tZC4KCnNldCAtZXVvIHBpcGVmYWlsCgpNUEZfUkVQTz0iJHtNUEZfUkVQTzotdnBjbGluay92cGNsaW5rfSIKTVBGX1ZFUlNJT049IiR7TVBGX1ZFUlNJT046LWxhdGVzdH0iCk1QRl9ET01BSU49IiR7TVBGX0RPTUFJTjotfSIKTVBGX0VUQ19ESVI9IiR7TVBGX0VUQ19ESVI6LS9ldGMvbXBmfSIKTVBGX0NOX0JBU0U9IiR7TVBGX0NOX0JBU0U6LWh0dHBzOi8vZG93bmxvYWQudnBjbGluay5jb20vc2VsZmhvc3R9IgoKbG9nKCkgIHsgcHJpbnRmICdcMDMzWzE7MzJtPT0+XDAzM1swbSAlc1xuJyAiJCoiOyB9Cndhcm4oKSB7IHByaW50ZiAnXDAzM1sxOzMzbVdBUk46XDAzM1swbSAlc1xuJyAiJCoiOyB9CmRpZSgpICB7IHByaW50ZiAnXDAzM1sxOzMxbUVSUk9SOlwwMzNbMG0gJXNcbicgIiQqIiA+JjI7IGV4aXQgMTsgfQoKIyAtLS0tIDAuIHByZWZsaWdodCAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpbICIkKGlkIC11KSIgLWVxIDAgXSB8fCBkaWUgInJ1biBhcyByb290OiBzdWRvIGJhc2ggaW5zdGFsbC5zaCIKY29tbWFuZCAtdiBzeXN0ZW1jdGwgPi9kZXYvbnVsbCB8fCBkaWUgInN5c3RlbWQgcmVxdWlyZWQiCmNvbW1hbmQgLXYgYXB0LWdldCAgID4vZGV2L251bGwgfHwgZGllICJhcHQtZ2V0IHJlcXVpcmVkIChEZWJpYW4gMTIgLyBVYnVudHUgMjIuMDQrKSIKWyAiJCh1bmFtZSAtbSkiID0gIng4Nl82NCIgXSB8fCBkaWUgIm9ubHkgbGludXgvYW1kNjQgaXMgcGFja2FnZWQgZm9yIG5vdyIKQVJDSD0iYW1kNjQiCgojIC0tLS0gMS4gcmVzb2x2ZSB2ZXJzaW9uIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCmlmIFsgIiRNUEZfVkVSU0lPTiIgPSAibGF0ZXN0IiBdOyB0aGVuCiAgbG9nICJSZXNvbHZpbmcgbGF0ZXN0IHJlbGVhc2UgZnJvbSBHaXRIdWIiCiAgTVBGX1ZFUlNJT049JChjdXJsIC1mc1NMICJodHRwczovL2FwaS5naXRodWIuY29tL3JlcG9zLyR7TVBGX1JFUE99L3JlbGVhc2VzL2xhdGVzdCIgXAogICAgfCBncmVwIC1vUCAnInRhZ19uYW1lIjpccyoiXEtbXiJdKycgfHwgdHJ1ZSkKICBbIC1uICIkTVBGX1ZFUlNJT04iIF0gfHwgZGllICJjYW5ub3QgcmVzb2x2ZSBsYXRlc3QgcmVsZWFzZTsgc2V0IE1QRl9WRVJTSU9OPXZYLlkuWiIKZmkKbG9nICJJbnN0YWxsaW5nIFZQQ0xpbmsgJHtNUEZfVkVSU0lPTn0iCgojIC0tLS0gMi4gcHVibGljIGFkZHJlc3MgKE1RVFQgYnJva2VyIGVuZHBvaW50ICsgY2VydCBTQU4pIC0tLS0tLS0tLS0tLS0tLS0tLS0tCkJST0tFUl9IT1NUPSIkTVBGX0RPTUFJTiIKaWYgWyAteiAiJEJST0tFUl9IT1NUIiBdOyB0aGVuCiAgQlJPS0VSX0hPU1Q9JChjdXJsIC1mc1NMIC0tbWF4LXRpbWUgNSBodHRwczovL2FwaS5pcGlmeS5vcmcgMj4vZGV2L251bGwgXAogICAgfHwgY3VybCAtZnNTTCAtLW1heC10aW1lIDUgaHR0cHM6Ly9pZmNvbmZpZy5tZSAyPi9kZXYvbnVsbCBcCiAgICB8fCBob3N0bmFtZSAtSSB8IGF3ayAne3ByaW50ICQxfScpCmZpClsgLW4gIiRCUk9LRVJfSE9TVCIgXSB8fCBkaWUgImNhbm5vdCBkZXRlcm1pbmUgcHVibGljIGFkZHJlc3M7IHNldCBNUEZfRE9NQUlOPTxkb21haW4tb3ItaXA+IgppZiBbWyAiJEJST0tFUl9IT1NUIiA9fiBeWzAtOV0rXC5bMC05XStcLlswLTldK1wuWzAtOV0rJCBdXTsgdGhlbgogIFNBTj0iSVA6JHtCUk9LRVJfSE9TVH0iCmVsc2UKICBTQU49IkROUzoke0JST0tFUl9IT1NUfSIKZmkKbG9nICJNUVRUIGJyb2tlciBlbmRwb2ludDogJHtCUk9LRVJfSE9TVH06ODg4MyAoY2VydCBTQU46ICR7U0FOfSkiCgojIC0tLS0gMy4gc3lzdGVtIHBhY2thZ2VzIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCmxvZyAiSW5zdGFsbGluZyBwb3N0Z3Jlc3FsICsgbW9zcXVpdHRvICh0aGlzIG1heSB0YWtlIGEgbWludXRlKSIKZXhwb3J0IERFQklBTl9GUk9OVEVORD1ub25pbnRlcmFjdGl2ZQphcHQtZ2V0IHVwZGF0ZSAteQphcHQtZ2V0IGluc3RhbGwgLXkgcG9zdGdyZXNxbCBtb3NxdWl0dG8gb3BlbnNzbCBjdXJsIGNhLWNlcnRpZmljYXRlcwoKIyAtLS0tIDQuIHBvc3RncmVzOiByb2xlICsgZGF0YWJhc2UgKGlkZW1wb3RlbnQpIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpsb2cgIlByZXBhcmluZyBQb3N0Z3JlU1FMIChyb2xlIG1wZiwgZGF0YWJhc2UgbXBmKSIKUEdQQVNTPSQob3BlbnNzbCByYW5kIC1oZXggMTYpCnN1ZG8gLXUgcG9zdGdyZXMgcHNxbCAtdEFjICJTRUxFQ1QgMSBGUk9NIHBnX3JvbGVzIFdIRVJFIHJvbG5hbWU9J21wZiciIHwgZ3JlcCAtcSAxIHx8IFwKICBzdWRvIC11IHBvc3RncmVzIHBzcWwgLWMgIkNSRUFURSBST0xFIG1wZiBMT0dJTiBQQVNTV09SRCAnJHtQR1BBU1N9JyIKc3VkbyAtdSBwb3N0Z3JlcyBwc3FsIC10QWMgIlNFTEVDVCAxIEZST00gcGdfZGF0YWJhc2UgV0hFUkUgZGF0bmFtZT0nbXBmJyIgfCBncmVwIC1xIDEgfHwgXAogIHN1ZG8gLXUgcG9zdGdyZXMgcHNxbCAtYyAiQ1JFQVRFIERBVEFCQVNFIG1wZiBPV05FUiBtcGYiCgojIC0tLS0gNS4gL2V0Yy9tcGY6IG1hc3RlciBrZXkgKyBkc24gLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCm1rZGlyIC1wICIkTVBGX0VUQ19ESVIiICIkTVBGX0VUQ19ESVIvY2VydHMiIC92YXIvbGliL21wZiAvdmFyL2JhY2t1cHMvbXBmClsgLXMgIiRNUEZfRVRDX0RJUi9tYXN0ZXIua2V5IiBdIHx8IHsKICBvcGVuc3NsIHJhbmQgLWJhc2U2NCAzMiA+ICIkTVBGX0VUQ19ESVIvbWFzdGVyLmtleSIKICBjaG1vZCA2MDAgIiRNUEZfRVRDX0RJUi9tYXN0ZXIua2V5Igp9ClsgLXMgIiRNUEZfRVRDX0RJUi9wZ19kc24iIF0gfHwgewogIHByaW50ZiAncG9zdGdyZXM6Ly9tcGY6JXNAMTI3LjAuMC4xOjU0MzIvbXBmP3NzbG1vZGU9ZGlzYWJsZScgIiRQR1BBU1MiID4gIiRNUEZfRVRDX0RJUi9wZ19kc24iCiAgY2htb2QgNjAwICIkTVBGX0VUQ19ESVIvcGdfZHNuIgp9CgojIC0tLS0gNi4gVExTOiBzZWxmLXNpZ25lZCBDQSArIE1RVFQgc2VydmVyIGNlcnRpZmljYXRlIChpZGVtcG90ZW50KSAtLS0tLS0tLS0tCkNFUlRfRElSPSIkTVBGX0VUQ19ESVIvY2VydHMiCmxvZyAiR2VuZXJhdGluZyBzZWxmLXNpZ25lZCBDQSArIE1RVFQgc2VydmVyIGNlcnRpZmljYXRlIgppZiBbICEgLXMgIiRDRVJUX0RJUi9tcXR0LWNhLnBlbSIgXTsgdGhlbgogIG9wZW5zc2wgcmVxIC14NTA5IC1uZXdrZXkgcnNhOjIwNDggLW5vZGVzIC1kYXlzIDM2NTAgXAogICAgLXN1YmogIi9DTj1WUENMaW5rIFNlbGYtaG9zdGVkIE1RVFQgQ0EiIFwKICAgIC1rZXlvdXQgIiRDRVJUX0RJUi9jYS5rZXkiIC1vdXQgIiRDRVJUX0RJUi9tcXR0LWNhLnBlbSIgPi9kZXYvbnVsbCAyPiYxCiAgY2htb2QgNjAwICIkQ0VSVF9ESVIvY2Eua2V5IgpmaQppZiBbICEgLXMgIiRDRVJUX0RJUi9tcXR0LXNlcnZlci5jcnQiIF07IHRoZW4KICBvcGVuc3NsIHJlcSAtbmV3a2V5IHJzYToyMDQ4IC1ub2RlcyBcCiAgICAtc3ViaiAiL0NOPSR7QlJPS0VSX0hPU1R9IiBcCiAgICAta2V5b3V0ICIkQ0VSVF9ESVIvbXF0dC1zZXJ2ZXIua2V5IiAtb3V0ICIkQ0VSVF9ESVIvbXF0dC1zZXJ2ZXIuY3NyIiA+L2Rldi9udWxsIDI+JjEKICBvcGVuc3NsIHg1MDkgLXJlcSAtaW4gIiRDRVJUX0RJUi9tcXR0LXNlcnZlci5jc3IiIFwKICAgIC1DQSAiJENFUlRfRElSL21xdHQtY2EucGVtIiAtQ0FrZXkgIiRDRVJUX0RJUi9jYS5rZXkiIC1DQWNyZWF0ZXNlcmlhbCBcCiAgICAtZGF5cyAzNjUwIC1vdXQgIiRDRVJUX0RJUi9tcXR0LXNlcnZlci5jcnQiIFwKICAgIC1leHRmaWxlIDwocHJpbnRmICdzdWJqZWN0QWx0TmFtZT0lcycgIiRTQU4iKSA+L2Rldi9udWxsIDI+JjEKICBybSAtZiAiJENFUlRfRElSL21xdHQtc2VydmVyLmNzciIKICBjaG1vZCA2MDAgIiRDRVJUX0RJUi9tcXR0LXNlcnZlci5rZXkiCmZpCgojIC0tLS0gNy4gbW9zcXVpdHRvOiBUTFMgbGlzdGVuZXIgKyBBQ0wgKyBwYXNzd29yZCBmaWxlIC0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCmxvZyAiQ29uZmlndXJpbmcgbW9zcXVpdHRvICg4ODgzIFRMUyBwdWJsaWMgLyAxODgzIGxvb3BiYWNrKSIKbWtkaXIgLXAgL2V0Yy9tb3NxdWl0dG8vY29uZi5kCmdyZXAgLXEgJ15pbmNsdWRlX2RpcicgL2V0Yy9tb3NxdWl0dG8vbW9zcXVpdHRvLmNvbmYgMj4vZGV2L251bGwgfHwgXAogIGVjaG8gJ2luY2x1ZGVfZGlyIC9ldGMvbW9zcXVpdHRvL2NvbmYuZCcgPj4gL2V0Yy9tb3NxdWl0dG8vbW9zcXVpdHRvLmNvbmYKY2F0ID4gL2V0Yy9tb3NxdWl0dG8vY29uZi5kL21wZi5jb25mIDw8RU9GCiMgVlBDTGluayBNUVRUIGJyb2tlciAoZ2VuZXJhdGVkIGJ5IGluc3RhbGwuc2gpCiMgQXV0aC9BQ0wgc2V0dGluZ3MgYXBwbHkgcGVyIGxpc3RlbmVyLgpwZXJfbGlzdGVuZXJfc2V0dGluZ3MgdHJ1ZQoKIyBHYXRld2F5IG1hbmFnZW1lbnQgY2hhbm5lbCAocHVibGljKTogVExTIDEuMisgKyBwZXItZ2F0ZXdheSBjcmVkZW50aWFscy4KIyBUaGUgcGFzc3dvcmQgZmlsZSBpcyBwb3B1bGF0ZWQgZHluYW1pY2FsbHkgYnkgbXBmLXNlcnZlciAodXNlcm5hbWU9YWdlbnRJRCkuCmxpc3RlbmVyIDg4ODMgMC4wLjAuMApwcm90b2NvbCBtcXR0CmFsbG93X2Fub255bW91cyBmYWxzZQpwYXNzd29yZF9maWxlIC9ldGMvbW9zcXVpdHRvL3Bhc3N3ZAphY2xfZmlsZSAvZXRjL21vc3F1aXR0by9hY2wKY2VydGZpbGUgJHtDRVJUX0RJUn0vbXF0dC1zZXJ2ZXIuY3J0CmtleWZpbGUgJHtDRVJUX0RJUn0vbXF0dC1zZXJ2ZXIua2V5CnRsc192ZXJzaW9uIHRsc3YxLjIKCiMgQ29udHJvbCBwbGFuZSBsb29wYmFjayBsaXN0ZW5lciAobXBmLXNlcnZlciBjb25uZWN0cyBmcm9tIGxvY2FsaG9zdCkuCmxpc3RlbmVyIDE4ODMgMTI3LjAuMC4xCnByb3RvY29sIG1xdHQKYWxsb3dfYW5vbnltb3VzIHRydWUKRU9GCmNhdCA+IC9ldGMvbW9zcXVpdHRvL2FjbCA8PCdFT0YnCiMgVlBDTGluayBNUVRUIEFDTCAoZ2VuZXJhdGVkIGJ5IGluc3RhbGwuc2gpCiMgR2F0ZXdheSB1c2VycyAodXNlcm5hbWU9YWdlbnRJRCkgbWF5IG9ubHkgYWNjZXNzIHRoZWlyIG93biB0b3BpY3M6CiMgICBtcGYvPHNpdGVJRD4vPGFnZW50SUQ+L3tjbWQsc3RhdHVzLGFja30KcGF0dGVybiByZWFkd3JpdGUgbXBmLysvJXUvIwpFT0YKdG91Y2ggL2V0Yy9tb3NxdWl0dG8vcGFzc3dkCmNob3duIG1vc3F1aXR0bzptb3NxdWl0dG8gL2V0Yy9tb3NxdWl0dG8vcGFzc3dkIC9ldGMvbW9zcXVpdHRvL2FjbApjaG1vZCAwNjQwIC9ldGMvbW9zcXVpdHRvL3Bhc3N3ZCAvZXRjL21vc3F1aXR0by9hY2wKc3lzdGVtY3RsIHJlc3RhcnQgbW9zcXVpdHRvCgojIC0tLS0gOC4gZG93bmxvYWQgYmluYXJpZXMgKEdpdEh1YiBwcmltYXJ5LCBtaXJyb3IgZmFsbGJhY2spIC0tLS0tLS0tLS0tLS0tLS0tCmxvZyAiRG93bmxvYWRpbmcgbXBmLXNlcnZlciAvIG1wZi1hZ2VudCAke01QRl9WRVJTSU9OfSAoJHtBUkNIfSkiCkdIX0JBU0U9Imh0dHBzOi8vZ2l0aHViLmNvbS8ke01QRl9SRVBPfS9yZWxlYXNlcy9kb3dubG9hZC8ke01QRl9WRVJTSU9OfSIKQ05fQkFTRT0iJHtNUEZfQ05fQkFTRX0vJHtNUEZfVkVSU0lPTn0iClRNUD0kKG1rdGVtcCAtZCkKdHJhcCAncm0gLXJmICIkVE1QIicgRVhJVApmZXRjaCgpIHsgIyBmZXRjaCA8YXNzZXQ+IOKAlCBHaXRIdWIgZmlyc3QsIENOIG1pcnJvciBmYWxsYmFjawogIGN1cmwgLWZTTCAtLWNvbm5lY3QtdGltZW91dCAxMCAtLXJldHJ5IDIgLW8gIiRUTVAvJDEiICIke0dIX0JBU0V9LyQxIiAmJiByZXR1cm4gMAogIHdhcm4gIkdpdEh1YiBkb3dubG9hZCBmYWlsZWQgZm9yICQxLCB0cnlpbmcgbWlycm9yIgogIGN1cmwgLWZTTCAtLWNvbm5lY3QtdGltZW91dCAxMCAtLXJldHJ5IDIgLW8gIiRUTVAvJDEiICIke0NOX0JBU0V9LyQxIgp9CmZldGNoICJtcGYtc2VydmVyLWxpbnV4LSR7QVJDSH0iCmZldGNoICJtcGYtc2VydmVyLWxpbnV4LSR7QVJDSH0uc2hhMjU2IgpmZXRjaCAibXBmLWFnZW50LWxpbnV4LSR7QVJDSH0iCiggY2QgIiRUTVAiICYmIHNoYTI1NnN1bSAtYyAibXBmLXNlcnZlci1saW51eC0ke0FSQ0h9LnNoYTI1NiIgPi9kZXYvbnVsbCApCmluc3RhbGwgLW0gMDc1NSAiJFRNUC9tcGYtc2VydmVyLWxpbnV4LSR7QVJDSH0iIC91c3IvbG9jYWwvYmluL21wZi1zZXJ2ZXIKaW5zdGFsbCAtbSAwNzU1ICIkVE1QL21wZi1hZ2VudC1saW51eC0ke0FSQ0h9IiAgL3Vzci9sb2NhbC9iaW4vbXBmLWFnZW50CgojIC0tLS0gOS4gc2VydmVyLnlhbWwgLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tCmxvZyAiV3JpdGluZyAke01QRl9FVENfRElSfS9zZXJ2ZXIueWFtbCIKaWYgWyAtZiAiJE1QRl9FVENfRElSL3NlcnZlci55YW1sIiBdOyB0aGVuCiAgY3AgLWEgIiRNUEZfRVRDX0RJUi9zZXJ2ZXIueWFtbCIgIiRNUEZfRVRDX0RJUi9zZXJ2ZXIueWFtbC5iYWstJChkYXRlICslWSVtJWQlSCVNJVMpIgpmaQojIFJlLXJ1bnMgbXVzdCBrZWVwIHRoZSBleGlzdGluZyBjcmVkZW50aWFsIHNlZWQgKGFnZW50cyBkZXJpdmUgcGFzc3dvcmRzCiMgZnJvbSBpdDsgcm90YXRpbmcgaXQgd291bGQgc3RyYW5kIGFscmVhZHktaW5zdGFsbGVkIGdhdGV3YXlzKS4KU0VFRD0kKGdyZXAgLW9QICdeXHMqbXF0dF9jcmVkZW50aWFsX3NlZWQ6XHMqIlxLWzAtOWEtZl17MzIsfScgIiRNUEZfRVRDX0RJUi9zZXJ2ZXIueWFtbCIgMj4vZGV2L251bGwgfHwgdHJ1ZSkKWyAtbiAiJFNFRUQiIF0gfHwgU0VFRD0kKG9wZW5zc2wgcmFuZCAtaGV4IDMyKQpjYXQgPiAiJE1QRl9FVENfRElSL3NlcnZlci55YW1sIiA8PEVPRgojIFZQQ0xpbmsgY29udHJvbCBwbGFuZSBjb25maWd1cmF0aW9uIChnZW5lcmF0ZWQgYnkgaW5zdGFsbC5zaCkuCiMgRnVsbCBvcHRpb24gcmVmZXJlbmNlOiBjb25maWdzL3NlcnZlci5leGFtcGxlLnlhbWwgaW4gdGhlIHNvdXJjZSByZXBvc2l0b3J5LgoKbGlzdGVuOiAiOjgwODAiCgpzdG9yZToKICBkcml2ZXI6IHBnCiAgZHNuX2ZpbGU6ICIke01QRl9FVENfRElSfS9wZ19kc24iCiAgbWFzdGVyX2tleV9maWxlOiAiJHtNUEZfRVRDX0RJUn0vbWFzdGVyLmtleSIKCm1xdHQ6CiAgYnJva2VyOiAidGNwOi8vMTI3LjAuMC4xOjE4ODMiCiAgY2xpZW50X2lkOiAibXBmLXNlcnZlciIKICB0b3BpY19wcmVmaXg6ICJtcGYiCiAgcW9zOiAxCiAga2VlcGFsaXZlX3NlYzogMzAKICB0aW1lb3V0X3NlYzogNjAKCmF1dGg6CiAgc3lzdGVtX3Rva2VuOiAiIgogICMgUkVRVUlSRUQ6IFN1cGFiYXNlIHByb2plY3QgSldLUyBlbmRwb2ludCAoZnJlZSB0aWVyIGlzIGVub3VnaCkuCiAgIyBodHRwczovLzxwcm9qZWN0LXJlZj4uc3VwYWJhc2UuY28vYXV0aC92MS8ud2VsbC1rbm93bi9qd2tzLmpzb24KICBzdXBhYmFzZV9qd2tzX3VybDogIiIKICAjIENvbnNvbGUgYWRtaW4gZW1haWxzIChTdXBhYmFzZSBKV1QgZW1haWwgY2xhaW0pLiBFbmFibGVzIC9hcGkvdjEvYWRtaW4vKi4KICBhZG1pbl9lbWFpbHM6IFtdCgojIENsb3VkIHByb3ZpZGVycy4gVGVuYW50LWNyZWRlbnRpYWwgY2xvdWRzIChhenVyZSAvIGdjcCAvIG92aCAvIHlhbmRleCkKIyB3b3JrIG91dCBvZiB0aGUgYm94IOKAlCB0ZW5hbnRzIGVudGVyIHRoZWlyIG93biBjcmVkZW50aWFscyBpbiB0aGUgY29uc29sZS4KIyBQbGF0Zm9ybS1jcmVkZW50aWFsIGNsb3VkcyAoYWxpeXVuIC8gdGVuY2VudCAvIGh1YXdlaSAvIGF3cyAvIHZvbGNlbmdpbmUpCiMgbmVlZCBhIHBsYXRmb3JtLXNpZGUgc3ViLWFjY291bnQgY29uZmlndXJlZCBoZXJlLCBzZWUgUkVBRE1FLm1kLgpwcm92aWRlcnM6CiAgbW9jazoge30KICAjIGFsaXl1bjoKICAjICAgYWNjZXNzX2tleV9pZDogIkxUQUkuLi4iCiAgIyAgIGFjY2Vzc19rZXlfc2VjcmV0OiAiLi4uIgogICMgICByZWdpb246ICJjbi1oYW5nemhvdSIKCmFnZW50OgogIGJyb2tlcl9wdWJsaWM6ICJzc2w6Ly8ke0JST0tFUl9IT1NUfTo4ODgzIgogIHRsc19zZXJ2ZXJfbmFtZTogIiR7QlJPS0VSX0hPU1R9IgogIG1xdHRfdXNlcnNfZmlsZTogIi9ldGMvbW9zcXVpdHRvL3Bhc3N3ZCIKICBtcXR0X2NhX2ZpbGU6ICIke0NFUlRfRElSfS9tcXR0LWNhLnBlbSIKICBtcXR0X2NyZWRlbnRpYWxfc2VlZDogIiR7U0VFRH0iCiAgYWdlbnRfYmluX2ZpbGU6ICIvdXNyL2xvY2FsL2Jpbi9tcGYtYWdlbnQiCgp1bmRlcmxheToKICBzcGVlZGVyX2VuYWJsZWQ6IGZhbHNlCkVPRgpjaG1vZCA2MDAgIiRNUEZfRVRDX0RJUi9zZXJ2ZXIueWFtbCIKCiMgLS0tLSAxMC4gc3lzdGVtZCAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0KbG9nICJJbnN0YWxsaW5nIHN5c3RlbWQgc2VydmljZSIKY2F0ID4gL2V0Yy9zeXN0ZW1kL3N5c3RlbS9tcGYtc2VydmVyLnNlcnZpY2UgPDwnRU9GJwpbVW5pdF0KRGVzY3JpcHRpb249VlBDTGluayBjb250cm9sIHBsYW5lIChtcGYtc2VydmVyKQpBZnRlcj1uZXR3b3JrLW9ubGluZS50YXJnZXQgbW9zcXVpdHRvLnNlcnZpY2UgcG9zdGdyZXNxbC5zZXJ2aWNlCldhbnRzPW5ldHdvcmstb25saW5lLnRhcmdldAoKW1NlcnZpY2VdClR5cGU9c2ltcGxlClVzZXI9cm9vdApFeGVjU3RhcnQ9L3Vzci9sb2NhbC9iaW4vbXBmLXNlcnZlciAtLWNvbmZpZyAvZXRjL21wZi9zZXJ2ZXIueWFtbApSZXN0YXJ0PW9uLWZhaWx1cmUKUmVzdGFydFNlYz01CkxpbWl0Tk9GSUxFPTY1NTM2CgpbSW5zdGFsbF0KV2FudGVkQnk9bXVsdGktdXNlci50YXJnZXQKRU9GCnN5c3RlbWN0bCBkYWVtb24tcmVsb2FkCnN5c3RlbWN0bCBlbmFibGUgLS1ub3cgbXBmLXNlcnZlcgoKIyAtLS0tIDExLiBkYWlseSBiYWNrdXAgY3JvbiAoNy1kYXkgcmV0ZW50aW9uKSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLQpjYXQgPiAvZXRjL2Nyb24uZC9tcGYtYmFja3VwIDw8J0VPRicKIyBWUENMaW5rIGRhaWx5IGRhdGFiYXNlIGJhY2t1cCAoZ2VuZXJhdGVkIGJ5IGluc3RhbGwuc2gpCjE3IDMgKiAqICogcm9vdCBzdWRvIC11IHBvc3RncmVzIHBnX2R1bXAgbXBmIHwgZ3ppcCA+IC92YXIvYmFja3Vwcy9tcGYvbXBmLSQoZGF0ZSArXCVZXCVtXCVkKS5zcWwuZ3ogJiYgZmluZCAvdmFyL2JhY2t1cHMvbXBmIC1uYW1lICdtcGYtKi5zcWwuZ3onIC1tdGltZSArNyAtZGVsZXRlCkVPRgpjaG1vZCAwNjQ0IC9ldGMvY3Jvbi5kL21wZi1iYWNrdXAKCiMgLS0tLSAxMi4gc3VtbWFyeSAtLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0Kc2xlZXAgMgpBQ1RJVkU9JChzeXN0ZW1jdGwgaXMtYWN0aXZlIG1wZi1zZXJ2ZXIgfHwgdHJ1ZSkKY2F0IDw8RU9GCgo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KIFZQQ0xpbmsgJHtNUEZfVkVSU0lPTn0gaW5zdGFsbGVkCj09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PQogU2VydmljZSA6IHN5c3RlbWN0bCBzdGF0dXMgbXBmLXNlcnZlciAgICAgWyR7QUNUSVZFfV0KIENvbnNvbGUgOiBodHRwOi8vJHtCUk9LRVJfSE9TVH06ODA4MAogTVFUVCAgICA6IHNzbDovLyR7QlJPS0VSX0hPU1R9Ojg4ODMgKFRMUywgc2VsZi1zaWduZWQgQ0EpCgogTkVYVCBTVEVQUyAocmVxdWlyZWQpOgogMSkgQ3JlYXRlIGEgZnJlZSBTdXBhYmFzZSBwcm9qZWN0OiBodHRwczovL3N1cGFiYXNlLmNvbQogMikgRWRpdCAvZXRjL21wZi9zZXJ2ZXIueWFtbDoKICAgICAgYXV0aC5zdXBhYmFzZV9qd2tzX3VybDogImh0dHBzOi8vPHByb2plY3QtcmVmPi5zdXBhYmFzZS5jby9hdXRoL3YxLy53ZWxsLWtub3duL2p3a3MuanNvbiIKICAgICAgYXV0aC5hZG1pbl9lbWFpbHM6IFsieW91QGV4YW1wbGUuY29tIl0KIDMpIHN5c3RlbWN0bCByZXN0YXJ0IG1wZi1zZXJ2ZXIKIDQpIE9wZW4gaHR0cDovLyR7QlJPS0VSX0hPU1R9OjgwODAsIHNpZ24gdXAsIGFkZCBjbG91ZCBhY2NvdW50cywKICAgIGNyZWF0ZSB5b3VyIGZpcnN0IGNyb3NzLWNsb3VkIGxpbmsuCgogU0VDVVJJVFkgTk9URVM6CiAtIFRoZSBjb25zb2xlIGlzIHBsYWluIEhUVFAgb24gOjgwODAuIFB1dCBpdCBiZWhpbmQgYW4gSFRUUFMKICAgcmV2ZXJzZSBwcm94eSAobmdpbngvY2FkZHkpIGJlZm9yZSBleHBvc2luZyB0byB0aGUgaW50ZXJuZXQsCiAgIG9yIHJlc3RyaWN0IDo4MDgwIHRvIHRydXN0ZWQgbmV0d29ya3MuCiAtIEdhdGV3YXkgYWdlbnRzIG5lZWQgVENQIDg4ODMgcmVhY2hhYmxlIChlLmcuIHVmdyBhbGxvdyA4ODgzL3RjcCkuCiAtIERhdGFiYXNlIGJhY2t1cHM6IC92YXIvYmFja3Vwcy9tcGYgKGRhaWx5LCA3LWRheSByZXRlbnRpb24pLgo9PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT09PT0KRU9GCg==
+#!/usr/bin/env bash
+# VPCLink self-hosted installer (stage-1 open-source release).
+#
+# Installs the VPCLink control plane (mpf-server) on a fresh Debian 12 /
+# Ubuntu 22.04+ amd64 host:
+#   - PostgreSQL (default storage driver — same code path as production)
+#   - mosquitto MQTT broker (TLS 8883 for gateway agents, loopback 1883)
+#   - self-signed CA + server certificate (agents trust it via bootstrap;
+#     LE certificates can replace it later if you have a domain)
+#   - systemd service + daily pg_dump backup (7-day retention)
+#
+# Usage:
+#   sudo bash install.sh                                  # auto-detect public IP
+#   sudo MPF_DOMAIN=mqtt.example.com bash install.sh      # with a domain
+#   sudo MPF_VERSION=v0.1.0 bash install.sh               # pin a version
+#
+# After install: edit /etc/mpf/server.yaml (Supabase JWKS URL + admin
+# emails), then `systemctl restart mpf-server`. See README.md.
+
+set -euo pipefail
+
+MPF_REPO="${MPF_REPO:-vpclink/vpclink}"
+MPF_VERSION="${MPF_VERSION:-latest}"
+MPF_DEFAULT_VERSION="v0.1.0"   # used when GitHub API is unreachable (some regions block it)
+MPF_DOMAIN="${MPF_DOMAIN:-}"
+MPF_ETC_DIR="${MPF_ETC_DIR:-/etc/mpf}"
+MPF_CN_BASE="${MPF_CN_BASE:-https://download.vpclink.com/selfhost}"
+
+log()  { printf '\033[1;32m==>\033[0m %s\n' "$*"; }
+warn() { printf '\033[1;33mWARN:\033[0m %s\n' "$*"; }
+die()  { printf '\033[1;31mERROR:\033[0m %s\n' "$*" >&2; exit 1; }
+
+# ---- 0. preflight -----------------------------------------------------------
+[ "$(id -u)" -eq 0 ] || die "run as root: sudo bash install.sh"
+command -v systemctl >/dev/null || die "systemd required"
+command -v apt-get   >/dev/null || die "apt-get required (Debian 12 / Ubuntu 22.04+)"
+[ "$(uname -m)" = "x86_64" ] || die "only linux/amd64 is packaged for now"
+ARCH="amd64"
+
+# ---- 1. resolve version -----------------------------------------------------
+if [ "$MPF_VERSION" = "latest" ]; then
+  log "Resolving latest release from GitHub"
+  MPF_VERSION=$(curl -fsSL --connect-timeout 8 --max-time 20 \
+    "https://api.github.com/repos/${MPF_REPO}/releases/latest" \
+    | grep -oP '"tag_name":\s*"\K[^"]+' || true)
+  [ -n "$MPF_VERSION" ] || {
+    warn "GitHub API unreachable, falling back to ${MPF_DEFAULT_VERSION} (set MPF_VERSION=vX.Y.Z to pin)"
+    MPF_VERSION="$MPF_DEFAULT_VERSION"
+  }
+fi
+log "Installing VPCLink ${MPF_VERSION}"
+
+# ---- 2. public address (MQTT broker endpoint + cert SAN) --------------------
+BROKER_HOST="$MPF_DOMAIN"
+if [ -z "$BROKER_HOST" ]; then
+  BROKER_HOST=$(curl -fsSL --max-time 5 https://api.ipify.org 2>/dev/null \
+    || curl -fsSL --max-time 5 https://ifconfig.me 2>/dev/null \
+    || hostname -I | awk '{print $1}')
+fi
+[ -n "$BROKER_HOST" ] || die "cannot determine public address; set MPF_DOMAIN=<domain-or-ip>"
+if [[ "$BROKER_HOST" =~ ^[0-9]+\.[0-9]+\.[0-9]+\.[0-9]+$ ]]; then
+  SAN="IP:${BROKER_HOST}"
+else
+  SAN="DNS:${BROKER_HOST}"
+fi
+log "MQTT broker endpoint: ${BROKER_HOST}:8883 (cert SAN: ${SAN})"
+
+# ---- 3. system packages -----------------------------------------------------
+log "Installing postgresql + mosquitto (this may take a minute)"
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -y
+apt-get install -y postgresql mosquitto openssl curl ca-certificates
+
+# ---- 4. postgres: role + database (idempotent) ------------------------------
+log "Preparing PostgreSQL (role mpf, database mpf)"
+PGPASS=$(openssl rand -hex 16)
+sudo -u postgres psql -tAc "SELECT 1 FROM pg_roles WHERE rolname='mpf'" | grep -q 1 || \
+  sudo -u postgres psql -c "CREATE ROLE mpf LOGIN PASSWORD '${PGPASS}'"
+sudo -u postgres psql -tAc "SELECT 1 FROM pg_database WHERE datname='mpf'" | grep -q 1 || \
+  sudo -u postgres psql -c "CREATE DATABASE mpf OWNER mpf"
+
+# ---- 5. /etc/mpf: master key + dsn ------------------------------------------
+mkdir -p "$MPF_ETC_DIR" "$MPF_ETC_DIR/certs" /var/lib/mpf /var/backups/mpf
+[ -s "$MPF_ETC_DIR/master.key" ] || {
+  openssl rand -base64 32 > "$MPF_ETC_DIR/master.key"
+  chmod 600 "$MPF_ETC_DIR/master.key"
+}
+[ -s "$MPF_ETC_DIR/pg_dsn" ] || {
+  printf 'postgres://mpf:%s@127.0.0.1:5432/mpf?sslmode=disable' "$PGPASS" > "$MPF_ETC_DIR/pg_dsn"
+  chmod 600 "$MPF_ETC_DIR/pg_dsn"
+}
+
+# ---- 6. TLS: self-signed CA + MQTT server certificate (idempotent) ----------
+CERT_DIR="$MPF_ETC_DIR/certs"
+log "Generating self-signed CA + MQTT server certificate"
+if [ ! -s "$CERT_DIR/mqtt-ca.pem" ]; then
+  openssl req -x509 -newkey rsa:2048 -nodes -days 3650 \
+    -subj "/CN=VPCLink Self-hosted MQTT CA" \
+    -keyout "$CERT_DIR/ca.key" -out "$CERT_DIR/mqtt-ca.pem" >/dev/null 2>&1
+  chmod 600 "$CERT_DIR/ca.key"
+fi
+if [ ! -s "$CERT_DIR/mqtt-server.crt" ]; then
+  openssl req -newkey rsa:2048 -nodes \
+    -subj "/CN=${BROKER_HOST}" \
+    -keyout "$CERT_DIR/mqtt-server.key" -out "$CERT_DIR/mqtt-server.csr" >/dev/null 2>&1
+  openssl x509 -req -in "$CERT_DIR/mqtt-server.csr" \
+    -CA "$CERT_DIR/mqtt-ca.pem" -CAkey "$CERT_DIR/ca.key" -CAcreateserial \
+    -days 3650 -out "$CERT_DIR/mqtt-server.crt" \
+    -extfile <(printf 'subjectAltName=%s' "$SAN") >/dev/null 2>&1
+  rm -f "$CERT_DIR/mqtt-server.csr"
+  chmod 600 "$CERT_DIR/mqtt-server.key"
+fi
+
+# ---- 7. mosquitto: TLS listener + ACL + password file -----------------------
+log "Configuring mosquitto (8883 TLS public / 1883 loopback)"
+mkdir -p /etc/mosquitto/conf.d
+grep -q '^include_dir' /etc/mosquitto/mosquitto.conf 2>/dev/null || \
+  echo 'include_dir /etc/mosquitto/conf.d' >> /etc/mosquitto/mosquitto.conf
+cat > /etc/mosquitto/conf.d/mpf.conf <<EOF
+# VPCLink MQTT broker (generated by install.sh)
+# Auth/ACL settings apply per listener.
+per_listener_settings true
+
+# Gateway management channel (public): TLS 1.2+ + per-gateway credentials.
+# The password file is populated dynamically by mpf-server (username=agentID).
+listener 8883 0.0.0.0
+protocol mqtt
+allow_anonymous false
+password_file /etc/mosquitto/passwd
+acl_file /etc/mosquitto/acl
+certfile ${CERT_DIR}/mqtt-server.crt
+keyfile ${CERT_DIR}/mqtt-server.key
+tls_version tlsv1.2
+
+# Control plane loopback listener (mpf-server connects from localhost).
+listener 1883 127.0.0.1
+protocol mqtt
+allow_anonymous true
+EOF
+cat > /etc/mosquitto/acl <<'EOF'
+# VPCLink MQTT ACL (generated by install.sh)
+# Gateway users (username=agentID) may only access their own topics:
+#   mpf/<siteID>/<agentID>/{cmd,status,ack}
+pattern readwrite mpf/+/%u/#
+EOF
+touch /etc/mosquitto/passwd
+chown mosquitto:mosquitto /etc/mosquitto/passwd /etc/mosquitto/acl
+chmod 0640 /etc/mosquitto/passwd /etc/mosquitto/acl
+systemctl restart mosquitto
+
+# ---- 8. download binaries (GitHub primary, mirror fallback) -----------------
+log "Downloading mpf-server / mpf-agent ${MPF_VERSION} (${ARCH})"
+GH_BASE="https://github.com/${MPF_REPO}/releases/download/${MPF_VERSION}"
+CN_BASE="${MPF_CN_BASE}/${MPF_VERSION}"
+TMP=$(mktemp -d)
+trap 'rm -rf "$TMP"' EXIT
+fetch() { # fetch <asset> — GitHub first, CN mirror fallback
+  curl -fSL --connect-timeout 8 --retry 1 -o "$TMP/$1" "${GH_BASE}/$1" && return 0
+  warn "GitHub download failed for $1, trying mirror"
+  curl -fSL --connect-timeout 8 --retry 2 -o "$TMP/$1" "${CN_BASE}/$1"
+}
+fetch "mpf-server-linux-${ARCH}"
+fetch "mpf-server-linux-${ARCH}.sha256"
+fetch "mpf-agent-linux-${ARCH}"
+( cd "$TMP" && sha256sum -c "mpf-server-linux-${ARCH}.sha256" >/dev/null )
+install -m 0755 "$TMP/mpf-server-linux-${ARCH}" /usr/local/bin/mpf-server
+install -m 0755 "$TMP/mpf-agent-linux-${ARCH}"  /usr/local/bin/mpf-agent
+
+# ---- 9. server.yaml ---------------------------------------------------------
+log "Writing ${MPF_ETC_DIR}/server.yaml"
+if [ -f "$MPF_ETC_DIR/server.yaml" ]; then
+  cp -a "$MPF_ETC_DIR/server.yaml" "$MPF_ETC_DIR/server.yaml.bak-$(date +%Y%m%d%H%M%S)"
+fi
+# Re-runs must keep the existing credential seed (agents derive passwords
+# from it; rotating it would strand already-installed gateways).
+SEED=$(grep -oP '^\s*mqtt_credential_seed:\s*"\K[0-9a-f]{32,}' "$MPF_ETC_DIR/server.yaml" 2>/dev/null || true)
+[ -n "$SEED" ] || SEED=$(openssl rand -hex 32)
+cat > "$MPF_ETC_DIR/server.yaml" <<EOF
+# VPCLink control plane configuration (generated by install.sh).
+# Full option reference: configs/server.example.yaml in the source repository.
+
+listen: ":8080"
+
+store:
+  driver: pg
+  dsn_file: "${MPF_ETC_DIR}/pg_dsn"
+  master_key_file: "${MPF_ETC_DIR}/master.key"
+
+mqtt:
+  broker: "tcp://127.0.0.1:1883"
+  client_id: "mpf-server"
+  topic_prefix: "mpf"
+  qos: 1
+  keepalive_sec: 30
+  timeout_sec: 60
+
+auth:
+  system_token: ""
+  # REQUIRED: Supabase project JWKS endpoint (free tier is enough).
+  # https://<project-ref>.supabase.co/auth/v1/.well-known/jwks.json
+  supabase_jwks_url: ""
+  # Console admin emails (Supabase JWT email claim). Enables /api/v1/admin/*.
+  admin_emails: []
+
+# Cloud providers. Tenant-credential clouds (azure / gcp / ovh / yandex)
+# work out of the box — tenants enter their own credentials in the console.
+# Platform-credential clouds (aliyun / tencent / huawei / aws / volcengine)
+# need a platform-side sub-account configured here, see README.md.
+providers:
+  mock: {}
+  # aliyun:
+  #   access_key_id: "LTAI..."
+  #   access_key_secret: "..."
+  #   region: "cn-hangzhou"
+
+agent:
+  broker_public: "ssl://${BROKER_HOST}:8883"
+  tls_server_name: "${BROKER_HOST}"
+  mqtt_users_file: "/etc/mosquitto/passwd"
+  mqtt_ca_file: "${CERT_DIR}/mqtt-ca.pem"
+  mqtt_credential_seed: "${SEED}"
+  agent_bin_file: "/usr/local/bin/mpf-agent"
+
+underlay:
+  speeder_enabled: false
+EOF
+chmod 600 "$MPF_ETC_DIR/server.yaml"
+
+# ---- 10. systemd ------------------------------------------------------------
+log "Installing systemd service"
+cat > /etc/systemd/system/mpf-server.service <<'EOF'
+[Unit]
+Description=VPCLink control plane (mpf-server)
+After=network-online.target mosquitto.service postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=root
+ExecStart=/usr/local/bin/mpf-server --config /etc/mpf/server.yaml
+Restart=on-failure
+RestartSec=5
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target
+EOF
+systemctl daemon-reload
+systemctl enable --now mpf-server
+
+# ---- 11. daily backup cron (7-day retention) --------------------------------
+cat > /etc/cron.d/mpf-backup <<'EOF'
+# VPCLink daily database backup (generated by install.sh)
+17 3 * * * root sudo -u postgres pg_dump mpf | gzip > /var/backups/mpf/mpf-$(date +\%Y\%m\%d).sql.gz && find /var/backups/mpf -name 'mpf-*.sql.gz' -mtime +7 -delete
+EOF
+chmod 0644 /etc/cron.d/mpf-backup
+
+# ---- 12. summary ------------------------------------------------------------
+sleep 2
+ACTIVE=$(systemctl is-active mpf-server || true)
+cat <<EOF
+
+============================================================
+ VPCLink ${MPF_VERSION} installed
+============================================================
+ Service : systemctl status mpf-server     [${ACTIVE}]
+ Console : http://${BROKER_HOST}:8080
+ MQTT    : ssl://${BROKER_HOST}:8883 (TLS, self-signed CA)
+
+ NEXT STEPS (required):
+ 1) Create a free Supabase project: https://supabase.com
+ 2) Edit /etc/mpf/server.yaml:
+      auth.supabase_jwks_url: "https://<project-ref>.supabase.co/auth/v1/.well-known/jwks.json"
+      auth.admin_emails: ["you@example.com"]
+ 3) systemctl restart mpf-server
+ 4) Open http://${BROKER_HOST}:8080, sign up, add cloud accounts,
+    create your first cross-cloud link.
+
+ SECURITY NOTES:
+ - The console is plain HTTP on :8080. Put it behind an HTTPS
+   reverse proxy (nginx/caddy) before exposing to the internet,
+   or restrict :8080 to trusted networks.
+ - Gateway agents need TCP 8883 reachable (e.g. ufw allow 8883/tcp).
+ - Database backups: /var/backups/mpf (daily, 7-day retention).
+============================================================
+EOF
