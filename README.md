@@ -1,39 +1,69 @@
 # VPCLink — Multi-Cloud Private Network Interconnect
 
-VPCLink connects VPCs across cloud providers over encrypted WireGuard tunnels — one授权, minute-level provisioning, no data-plane traffic ever leaves your own cloud accounts.
+Connect VPCs across cloud providers over encrypted WireGuard tunnels — minute-level provisioning, no data-plane traffic ever leaves your own cloud accounts.
 
-> 自托管控制面 + 数据面：平台在你的云账号内自动创建网关、建立加密隧道、写入路由，跨云私网分钟级打通。
+[Website](https://vpclink.com) · [Documentation](docs/help/zh/quickstart.md) · [Releases](https://github.com/vpclink/vpclink/releases) · [Community](https://github.com/vpclink/vpclink/discussions)
 
 ## Highlights
 
+**Core capabilities** (the same feature set that powers [vpclink.com](https://vpclink.com)):
+
 | Capability | What you get |
 |---|---|
-| **Cross-cloud private links** | Aliyun / Tencent Cloud / Huawei Cloud / AWS / Azure / GCP / OVH / Yandex / Volcengine — 9 providers, more on the way |
-| **Dual-gateway high availability** | Hot-standby gateway pair with automatic failover in seconds |
-| **Network acceleration** | In-house loss-repair algorithms smooth cross-cloud transfer |
-| **Dedicated acceleration channel** | End-to-end direct channel bypassing public-network detours |
-| **IP-unchanged migration** | Selective /32 ARP proxy — VMs keep their IPs when moving across clouds |
+| **L3 private link** | Layer-3 routing between VPCs — cross-cloud subnets talk like one private network |
+| **L2 link** | Layer-2 network extension with unchanged IPs for migration and disaster recovery |
+| **High availability** | Hot-standby backup gateway takes over automatically — zero route changes on the peer side |
+| **Real-time link monitoring** | Continuous tunnel quality probing with instant visibility of loss and failures |
+
+**Three signature capabilities** — more than connectivity, steadier / faster / more direct:
+
+1. **Dual-gateway high availability** — hot-standby gateway pair with automatic failover in seconds; your traffic never notices.
+2. **Network acceleration** — in-house smart acceleration algorithms repair packet loss on the fly for smooth cross-cloud transfer.
+3. **Dedicated-line acceleration** — an end-to-end dedicated acceleration channel straight to the peer, bypassing public-network congestion and detours.
 
 ## How it works
 
 ```
+┌────────────────────────────────────────────────────────────────────────┐
+│ Control plane (self-hosted, single host)                               │
+│   mpf-server + PostgreSQL + EMQX 5.8                                   │
+│   Console SPA embedded in one Go binary; Caddy auth gateway (Supabase) │
+└───────────────────────────────┬────────────────────────────────────────┘
+                                │ MQTT over TLS (management channel only)
+        ┌───────────────────────┴───────────────────────┐
+        ▼                                               ▼
 ┌─────────── Cloud A ───────────┐         ┌─────────── Cloud B ───────────┐
 │ VPC (business subnets)        │         │ VPC (business subnets)        │
-│  ┌─────────┐  ┌─────────┐     │         │     ┌─────────┐               │
-│  │Primary GW│  │Standby GW│    │◄──WG───►│     │  Gateway │               │
-│  └────┬────┘  └──────────┘     │ public  │     └────┬────┘               │
-│       └──── BGP routes ────────┼─tunnel──┼──────────┘                    │
+│  ┌─────────┐  ┌──────────┐    │         │    ┌─────────┐                │
+│  │Primary GW│  │Standby GW│   │◄──WG───►│    │ Gateway │                │
+│  └────┬────┘  └──────────┘    │ public  │    └────┬────┘                │
+│       └──── BGP routes ───────┼─tunnel──┼─────────┘                     │
 └───────────────────────────────┘         └───────────────────────────────┘
-        ▲
-        │ MQTT over TLS (management channel only)
-┌───────┴────────────────────────────────────────────────────────────────┐
-│ mpf-server (control plane) + PostgreSQL + EMQX 5.8                     │
-│ Console SPA embedded in a single Go binary                             │
-└────────────────────────────────────────────────────────────────────────┘
 ```
 
-- **Data plane never touches the control plane**: gateways in your VPCs talk to each other directly over WireGuard; the control plane only pushes configuration via MQTT.
-- **Credentials stay yours**: tenants enter their own cloud credentials (AK/SK); gateways are created inside *your* cloud accounts.
+- **The control plane only pushes configuration**: gateways in your VPCs talk to each other directly over WireGuard — the data plane never touches the control plane.
+- **All credentials are yours**: every cloud is driven by your own credentials (AK/SK); gateways are created inside *your* cloud accounts and can be released anytime.
+
+## Four steps to connect
+
+1. **Create account** — sign up with email on your self-hosted console.
+2. **Add cloud account** — authorize with a cloud sub-account AK/SK.
+3. **Pick both ends** — choose clouds, regions and subnets to connect.
+4. **One-click connection** — the platform deploys gateways and routes automatically.
+
+## Typical scenarios
+
+| Scenario | What it means |
+|---|---|
+| **Cross-cloud DR & backup** | Replicate critical systems across clouds and switch over in minutes |
+| **Hybrid / multi-region networking** | One private network across regions and clouds |
+| **Multi-cloud interconnection** | Direct low-latency access for databases and middleware across clouds |
+
+## Security & compliance
+
+- **Encrypted transport** — all cross-cloud traffic travels through encrypted tunnels, unreadable on the public internet.
+- **Least privilege** — use a dedicated cloud sub-account AK/SK with only gateway-deployment permissions; revoke access anytime.
+- **Resource ownership** — gateways and link resources are created inside your own cloud account.
 
 ## Quick start (self-host)
 
@@ -86,10 +116,15 @@ TCP `8883` reachable from the internet.
 
 ## Supported clouds
 
-| Type | Providers | Setup |
-|---|---|---|
-| Tenant-credential | Azure, GCP, OVH, Yandex | Works out of the box — tenants enter their own credentials in the console |
-| Platform-credential | Aliyun, Tencent Cloud, Huawei Cloud, AWS, Volcengine | Needs a platform-side sub-account in `server.yaml` (`providers:` section), documented inline in `configs/server.example.yaml` |
+**All nine providers run on your own credentials** — there is no platform-managed
+account anywhere. Azure / GCP / OVH / Yandex are entered per-tenant in the console;
+Aliyun / Tencent Cloud / Huawei Cloud / AWS / Volcengine are configured once in
+`server.yaml` (`providers:` section, documented inline in `configs/server.example.yaml`).
+
+| Where you enter credentials | Providers |
+|---|---|
+| Console, per tenant (each user brings their own AK/SK) | Azure, GCP, OVH Cloud, Yandex Cloud |
+| `server.yaml` `providers:` (operator-level, still your own account) | Aliyun, Tencent Cloud, Huawei Cloud, AWS, Volcengine |
 
 ## Upgrading
 
@@ -101,8 +136,32 @@ Re-runs are safe: existing config, TLS certificates and the MQTT credential seed
 
 ## Documentation
 
-- [Product design](docs/多云私网互联平台产品设计.md) — architecture, deployment modes, scenarios, roadmap
+Full user documentation lives in this repository (the same docs as the
+[help center](https://vpclink.com/help/quickstart) on vpclink.com):
+
+**Getting started**
+
+- [Quick start: your first link](docs/help/en/quickstart.md)
+- [Cloud account credentials](docs/help/en/credentials.md)
+
+**Interconnect scenarios**
+
+- [Alibaba Cloud ↔ Tencent Cloud](docs/help/en/aliyun-tencent.md) · [↔ Huawei Cloud](docs/help/en/aliyun-huawei.md) · [↔ AWS](docs/help/en/aliyun-aws.md) · [↔ Azure](docs/help/en/aliyun-azure.md) · [↔ Google Cloud](docs/help/en/aliyun-gcp.md)
+- [Tencent Cloud ↔ Huawei Cloud](docs/help/en/tencent-huawei.md) · [OVH Cloud ↔ Google Cloud](docs/help/en/ovh-gcp.md) · [Yandex Cloud ↔ Google Cloud](docs/help/en/yandex-gcp.md)
+
+**Advanced**
+
+- [Cross-VPC within one cloud](docs/help/en/samecloud-vpc.md)
+- [Dual-gateway HA networking](docs/help/en/ha-network.md)
+
+**Reference**
+
+- [FAQ](docs/help/en/faq.md)
+
+All documents are bilingual — Chinese versions live under [docs/help/zh/](docs/help/zh/quickstart.md).
+
+Questions and feedback: [GitHub Discussions](https://github.com/vpclink/vpclink/discussions) · contact: vpclink@outlook.com
 
 ## License
 
-Licensed under [Elastic License 2.0](../LICENSE) — free to self-host, modify and redistribute; you may **not** offer it as a managed service or remove license/copyright notices. Commercial licensing available on request.
+Licensed under [Elastic License 2.0](LICENSE) — free to self-host, modify and redistribute; you may **not** offer it as a managed service or remove license/copyright notices. Commercial licensing available on request.
