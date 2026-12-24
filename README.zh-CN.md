@@ -49,23 +49,33 @@ sudo MPF_DOMAIN=mqtt.example.com bash install.sh
 2. 创建 `mpf` 数据库与角色，DSN + 主密钥写入 `/etc/mpf/`
 3. 生成**自签 CA + MQTT 服务端证书**（`/etc/mpf/certs/`）
 4. 配置 **EMQX**：公网 `8883` TLS（agent 管理通道）+ 回环 `1883`（控制面），Dashboard API 仅回环可达；每网关凭据由 mpf-server 经 EMQX Management API 动态预配
-5. 下载 **mpf-server / mpf-agent** 二进制（GitHub Releases 主源 + 镜像备源，sha256 校验）到 `/usr/local/bin/`
-6. 渲染 `/etc/mpf/server.yaml`，安装并启动 **systemd** 服务
-7. 配置**每日 `pg_dump` 备份**（保留 7 天，`/etc/cron.d/mpf-backup`）
+5. 指定 `MPF_SUPABASE_URL` / `MPF_SUPABASE_ANON_KEY` 时：安装 **Caddy** 认证网关——同源 `/auth/*` 反代到**你自己的** Supabase 项目（与生产 web 层同形态）
+6. 下载 **mpf-server / mpf-agent** 二进制（GitHub Releases 主源 + 镜像备源，sha256 校验）到 `/usr/local/bin/`
+7. 渲染 `/etc/mpf/server.yaml`，安装并启动 **systemd** 服务
+8. 配置**每日 `pg_dump` 备份**（保留 7 天，`/etc/cron.d/mpf-backup`）
 
-### 装机后必做（约 5 分钟）
+### 装机后必做：Supabase（注册必需，约 5 分钟）
 
-1. 在 [supabase.com](https://supabase.com) 注册一个免费项目（用于租户认证）
-2. 编辑 `/etc/mpf/server.yaml`：
-   ```yaml
-   auth:
-     supabase_jwks_url: "https://<project-ref>.supabase.co/auth/v1/.well-known/jwks.json"
-     admin_emails: ["you@example.com"]
-   ```
-3. `systemctl restart mpf-server`
-4. 打开 `http://<主机>:8080`，注册账号，添加云账号，创建第一条跨云链路
+租户认证走 [Supabase](https://supabase.com)（免费套餐足够）。注册一个免费项目，
+带着它的 URL 与 anon key 重跑安装脚本即可：
 
-**安全提示**：控制台在 `:8080` 上是明文 HTTP。对外暴露前请挂 HTTPS 反向代理（nginx/caddy），或将 `:8080` 限制在可信网络内。网关 agent 需要公网可达 TCP `8883`。
+```bash
+sudo MPF_SUPABASE_URL=https://<project-ref>.supabase.co \
+     MPF_SUPABASE_ANON_KEY=<anon-key> \
+     MPF_ADMIN_EMAILS=you@example.com \
+     bash install.sh
+```
+
+脚本会打通全链路：JWKS 校验端点写入 `/etc/mpf/server.yaml`，Caddy 把控制台的同源
+`/auth/*` 请求反代到你的项目（发布版 SPA 永远只请求自己的源站——bundle 里内嵌的公开
+anon key 由网关改写为你的，真实会话 JWT 原样透传）。换 Supabase 项目时重跑脚本即可，
+幂等安全。
+
+然后打开 `http://<主机>/`（Caddy `:80`），注册账号，添加云账号，创建第一条跨云链路。
+
+**安全提示**：控制台经 Caddy 以明文 HTTP 对外（装了认证网关后 mpf-server 只监听回环
+`:8080`）。要上 HTTPS，把域名解析到主机后把 `/etc/caddy/Caddyfile` 里的 `:80` 换成
+域名即可，Caddy 会自动签证书。网关 agent 需要公网可达 TCP `8883`。
 
 ## 支持的云
 

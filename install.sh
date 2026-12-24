@@ -27,6 +27,24 @@ MPF_DEFAULT_VERSION="v0.1.0"   # used when GitHub API is unreachable (some regio
 MPF_DOMAIN="${MPF_DOMAIN:-}"
 MPF_ETC_DIR="${MPF_ETC_DIR:-/etc/mpf}"
 MPF_CN_BASE="${MPF_CN_BASE:-https://download.vpclink.com/selfhost}"
+# Supabase (free tier is enough) — REQUIRED for console signup/login:
+#   sudo MPF_SUPABASE_URL=https://<ref>.supabase.co \
+#        MPF_SUPABASE_ANON_KEY=<publishable/anon key> \
+#        MPF_ADMIN_EMAILS=you@example.com bash install.sh
+# When provided, Caddy is installed as the auth gateway: same-origin /auth/*
+# is reverse-proxied to YOUR project (the released SPA bundle talks to its
+# origin, exactly like production). Without them the console still runs but
+# signup/login keeps falling back to the SPA (no /auth route).
+MPF_SUPABASE_URL="${MPF_SUPABASE_URL:-}"
+MPF_SUPABASE_ANON_KEY="${MPF_SUPABASE_ANON_KEY:-}"
+MPF_ADMIN_EMAILS="${MPF_ADMIN_EMAILS:-}"
+# The released SPA bundle was built with the platform's public anon key
+# (public by design — it ships in every visitor's browser bundle). The auth
+# gateway below rewrites it to YOUR project's key on the fly:
+#   - apikey header: fully replaced (it is always the anon key)
+#   - Authorization: value-matched replace only — real session JWTs issued
+#     by your project pass through untouched.
+MPF_BUNDLED_ANON_KEY="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndvbmtubmlpbGxva3R1anhlYWtqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTAzMTE5MzIsImV4cCI6MjEwNTg4NzkzMn0.uOxy_8Nt4c3WVNhQGTCsYB5IgtzLZCMAN3kmrl9keN0"
 
 log()  { printf '\033[1;32m==>\033[0m %s\n' "$*"; }
 warn() { printf '\033[1;33mWARN:\033[0m %s\n' "$*"; }
@@ -130,7 +148,11 @@ if systemctl list-unit-files mosquitto.service >/dev/null 2>&1; then
 fi
 
 log "Installing EMQX 5.8 (MQTT broker, same as production)"
-curl -fsSL https://assets.emqx.com/scripts/install-emqx-deb.sh | bash
+# Add the official apt repo only when absent (re-runs skip the flaky
+# assets.emqx.com script; the repo itself installs from deb.emqx.com).
+if ! grep -qs 'packages.emqx.com' /etc/apt/sources.list.d/emqx_emqx.list 2>/dev/null; then
+  curl -fsSL --retry 2 https://assets.emqx.com/scripts/install-emqx-deb.sh | bash
+fi
 # Prefer the production minor line (5.8.x) when the repo offers it.
 EMQX_VER=$(apt-cache madison emqx 2>/dev/null | awk '$3 ~ /^5\.8\./ {print $3; exit}')
 if [ -n "${EMQX_VER:-}" ]; then
@@ -265,7 +287,61 @@ else
     -d "[{\"username\":\"${MQTT_USER}\",\"rules\":${MPF_RULES}}]" >/dev/null
 fi
 
-# ---- 8. download binaries (GitHub primary, mirror fallback) -----------------
+# ---- 8. auth gateway: Caddy fronts :80, /auth/* -> your Supabase project ----
+if [ -n "$MPF_SUPABASE_URL" ] && [ -n "$MPF_SUPABASE_ANON_KEY" ]; then
+  log "Installing Caddy (auth gateway, same as production web layer)"
+  apt-get install -y debian-keyring debian-archive-keyring apt-transport-https
+  curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/gpg.key' \
+    | gpg --dearmor --yes -o /usr/share/keyrings/caddy-stable-archive-keyring.gpg
+  curl -1sLf 'https://dl.cloudsmith.io/public/caddy/stable/debian.deb.txt' \
+    > /etc/apt/sources.list.d/caddy-stable.list
+  apt-get update -y
+  apt-get install -y caddy
+
+  SUPA_HOST=$(printf '%s' "$MPF_SUPABASE_URL" | sed -E 's#^https?://##; s#/$##')
+  BUNDLED_ESC=$(printf '%s' "$MPF_BUNDLED_ANON_KEY" | sed 's/[.[\*^$()+?{|]/\\&/g')
+  log "Configuring Caddy (:80 console / /auth/* -> ${SUPA_HOST})"
+  cat > /etc/caddy/Caddyfile <<EOF
+{
+	admin off
+}
+
+:80 {
+	handle /auth/* {
+		reverse_proxy https://${SUPA_HOST} {
+			header_up Host ${SUPA_HOST}
+			header_up apikey ${MPF_SUPABASE_ANON_KEY}
+			header_up Authorization "Bearer ${BUNDLED_ESC}" "Bearer ${MPF_SUPABASE_ANON_KEY}"
+		}
+	}
+	handle {
+		reverse_proxy 127.0.0.1:8080
+	}
+}
+EOF
+  caddy validate --config /etc/caddy/Caddyfile >/dev/null \
+    || die "Caddyfile validation failed — check MPF_SUPABASE_URL / MPF_SUPABASE_ANON_KEY"
+  systemctl enable --now caddy >/dev/null 2>&1 || true
+  systemctl restart caddy
+  MPF_LISTEN="127.0.0.1:8080"   # console entry is Caddy :80
+  JWKS_URL="${MPF_SUPABASE_URL%/}/auth/v1/.well-known/jwks.json"
+  if [ -n "$MPF_ADMIN_EMAILS" ]; then
+    ADMIN_YAML=$(printf '%s' "$MPF_ADMIN_EMAILS" | awk -F, '{
+      printf "["; for (i=1; i<=NF; i++) { gsub(/^ +| +$/, "", $i);
+                     printf "%s\"%s\"", (i>1 ? ", " : ""), $i } printf "]" }')
+  else
+    ADMIN_YAML="[]"
+  fi
+else
+  warn "MPF_SUPABASE_URL / MPF_SUPABASE_ANON_KEY not set — console signup/login will NOT work."
+  warn "Re-run: sudo MPF_SUPABASE_URL=https://<ref>.supabase.co MPF_SUPABASE_ANON_KEY=<key> \\"
+  warn "             MPF_ADMIN_EMAILS=you@example.com bash install.sh"
+  MPF_LISTEN=":8080"
+  JWKS_URL=""
+  ADMIN_YAML="[]"
+fi
+
+# ---- 9. download binaries (GitHub primary, mirror fallback) -----------------
 log "Downloading mpf-server / mpf-agent ${MPF_VERSION} (${ARCH})"
 GH_BASE="https://github.com/${MPF_REPO}/releases/download/${MPF_VERSION}"
 CN_BASE="${MPF_CN_BASE}/${MPF_VERSION}"
@@ -283,7 +359,7 @@ fetch "mpf-agent-linux-${ARCH}"
 install -m 0755 "$TMP/mpf-server-linux-${ARCH}" /usr/local/bin/mpf-server
 install -m 0755 "$TMP/mpf-agent-linux-${ARCH}"  /usr/local/bin/mpf-agent
 
-# ---- 9. server.yaml ---------------------------------------------------------
+# ---- 10. server.yaml --------------------------------------------------------
 log "Writing ${MPF_ETC_DIR}/server.yaml"
 if [ -f "$MPF_ETC_DIR/server.yaml" ]; then
   cp -a "$MPF_ETC_DIR/server.yaml" "$MPF_ETC_DIR/server.yaml.bak-$(date +%Y%m%d%H%M%S)"
@@ -296,7 +372,7 @@ cat > "$MPF_ETC_DIR/server.yaml" <<EOF
 # VPCLink control plane configuration (generated by install.sh).
 # Full option reference: configs/server.example.yaml in the source repository.
 
-listen: ":8080"
+listen: "${MPF_LISTEN}"
 
 store:
   driver: pg
@@ -315,11 +391,10 @@ mqtt:
 
 auth:
   system_token: ""
-  # REQUIRED: Supabase project JWKS endpoint (free tier is enough).
-  # https://<project-ref>.supabase.co/auth/v1/.well-known/jwks.json
-  supabase_jwks_url: ""
+  # Supabase project JWKS endpoint (set by install.sh from MPF_SUPABASE_URL).
+  supabase_jwks_url: "${JWKS_URL}"
   # Console admin emails (Supabase JWT email claim). Enables /api/v1/admin/*.
-  admin_emails: []
+  admin_emails: ${ADMIN_YAML}
 
 # Cloud providers. Tenant-credential clouds (azure / gcp / ovh / yandex)
 # work out of the box — tenants enter their own credentials in the console.
@@ -344,7 +419,7 @@ underlay:
 EOF
 chmod 600 "$MPF_ETC_DIR/server.yaml"
 
-# ---- 10. systemd ------------------------------------------------------------
+# ---- 11. systemd ------------------------------------------------------------
 log "Installing systemd service"
 cat > /etc/systemd/system/mpf-server.service <<'EOF'
 [Unit]
@@ -365,39 +440,57 @@ WantedBy=multi-user.target
 EOF
 systemctl daemon-reload
 systemctl enable --now mpf-server
+# Re-runs: a running service must restart to pick up the rewritten config
+# (e.g. the listen address moves to loopback once Caddy fronts it).
+systemctl restart mpf-server
 
-# ---- 11. daily backup cron (7-day retention) --------------------------------
+# ---- 12. daily backup cron (7-day retention) --------------------------------
 cat > /etc/cron.d/mpf-backup <<'EOF'
 # VPCLink daily database backup (generated by install.sh)
 17 3 * * * root sudo -u postgres pg_dump mpf | gzip > /var/backups/mpf/mpf-$(date +\%Y\%m\%d).sql.gz && find /var/backups/mpf -name 'mpf-*.sql.gz' -mtime +7 -delete
 EOF
 chmod 0644 /etc/cron.d/mpf-backup
 
-# ---- 12. summary ------------------------------------------------------------
+# ---- 13. summary ------------------------------------------------------------
 sleep 2
 ACTIVE=$(systemctl is-active mpf-server || true)
+if [ "$MPF_LISTEN" = "127.0.0.1:8080" ]; then
+  CONSOLE_URL="http://${BROKER_HOST}"
+else
+  CONSOLE_URL="http://${BROKER_HOST}:8080"
+fi
+if [ -n "$JWKS_URL" ]; then
+  NEXT_STEPS=" 1) Open ${CONSOLE_URL} and sign up (email confirmation follows
+   your Supabase project settings), sign in, add your cloud accounts
+   (AK/SK) and create the first cross-cloud link.
+ 2) Admin APIs (/api/v1/admin/*) are limited to: ${ADMIN_YAML}.
+ 3) Optional HTTPS: point a domain at this host, edit /etc/caddy/Caddyfile
+   (replace ':80' with your domain), then 'systemctl reload caddy'."
+else
+  NEXT_STEPS=" 1) Create a free Supabase project: https://supabase.com
+ 2) Re-run the installer with your project settings (console signup
+   needs the Caddy auth gateway this installs):
+      sudo MPF_SUPABASE_URL=https://<project-ref>.supabase.co \\
+           MPF_SUPABASE_ANON_KEY=<anon-key> \\
+           MPF_ADMIN_EMAILS=you@example.com bash install.sh
+ 3) Open ${CONSOLE_URL} and sign up."
+fi
 cat <<EOF
 
 ============================================================
  VPCLink ${MPF_VERSION} installed
 ============================================================
  Service : systemctl status mpf-server     [${ACTIVE}]
- Console : http://${BROKER_HOST}:8080
+ Console : ${CONSOLE_URL}
  MQTT    : ssl://${BROKER_HOST}:8883 (EMQX, TLS, self-signed CA)
 
- NEXT STEPS (required):
- 1) Create a free Supabase project: https://supabase.com
- 2) Edit /etc/mpf/server.yaml:
-      auth.supabase_jwks_url: "https://<project-ref>.supabase.co/auth/v1/.well-known/jwks.json"
-      auth.admin_emails: ["you@example.com"]
- 3) systemctl restart mpf-server
- 4) Open http://${BROKER_HOST}:8080, sign up, add cloud accounts,
-    create your first cross-cloud link.
+ NEXT STEPS:
+${NEXT_STEPS}
 
  SECURITY NOTES:
- - The console is plain HTTP on :8080. Put it behind an HTTPS
-   reverse proxy (nginx/caddy) before exposing to the internet,
-   or restrict :8080 to trusted networks.
+ - The console is plain HTTP behind Caddy (:80; mpf-server itself
+   listens on ${MPF_LISTEN}). For HTTPS put a domain on the Caddy
+   site (see NEXT STEPS) before exposing it to the internet.
  - Gateway agents need TCP 8883 reachable (e.g. ufw allow 8883/tcp).
  - The EMQX dashboard API is loopback-only (127.0.0.1:18083);
    its admin password is in ${MPF_ETC_DIR}/.emqx-dashboard (root-only).

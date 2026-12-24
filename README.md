@@ -51,23 +51,38 @@ The installer does all of this for you:
 2. Creates the `mpf` database and role, writes the DSN + master key to `/etc/mpf/`
 3. Generates a **self-signed CA + MQTT server certificate** (`/etc/mpf/certs/`)
 4. Configures **EMQX**: TLS `8883` for gateway agents, loopback `1883` for the control plane, dashboard API loopback-only; per-gateway credentials are provisioned by mpf-server via the EMQX Management API
-5. Downloads **mpf-server / mpf-agent** binaries (GitHub Releases primary, mirror fallback, sha256 verified) to `/usr/local/bin/`
-6. Renders `/etc/mpf/server.yaml`, installs and starts the **systemd** service
-7. Sets up a **daily `pg_dump` backup** (7-day retention) in `/etc/cron.d/mpf-backup`
+5. With `MPF_SUPABASE_URL` / `MPF_SUPABASE_ANON_KEY` set: installs **Caddy** as the auth gateway — same-origin `/auth/*` is reverse-proxied to *your* Supabase project (same shape as production's web layer)
+6. Downloads **mpf-server / mpf-agent** binaries (GitHub Releases primary, mirror fallback, sha256 verified) to `/usr/local/bin/`
+7. Renders `/etc/mpf/server.yaml`, installs and starts the **systemd** service
+8. Sets up a **daily `pg_dump` backup** (7-day retention) in `/etc/cron.d/mpf-backup`
 
-### Post-install (required, ~5 minutes)
+### Post-install: Supabase (required for signup, ~5 minutes)
 
-1. Create a free project at [supabase.com](https://supabase.com) (used for tenant authentication)
-2. Edit `/etc/mpf/server.yaml`:
-   ```yaml
-   auth:
-     supabase_jwks_url: "https://<project-ref>.supabase.co/auth/v1/.well-known/jwks.json"
-     admin_emails: ["you@example.com"]
-   ```
-3. `systemctl restart mpf-server`
-4. Open `http://<host>:8080`, sign up, add cloud accounts, create your first link
+Tenant authentication uses [Supabase](https://supabase.com) (free tier is enough).
+Create a free project, then run the installer with its URL + publishable key:
 
-**Security note**: the console is plain HTTP on `:8080`. Put it behind an HTTPS reverse proxy (nginx/caddy) before exposing it, or restrict `:8080` to trusted networks. Gateway agents need TCP `8883` reachable from the internet.
+```bash
+sudo MPF_SUPABASE_URL=https://<project-ref>.supabase.co \
+     MPF_SUPABASE_ANON_KEY=<anon-key> \
+     MPF_ADMIN_EMAILS=you@example.com \
+     bash install.sh
+```
+
+This wires up everything end to end: the JWKS verification endpoint lands in
+`/etc/mpf/server.yaml`, and Caddy proxies the console's same-origin `/auth/*`
+requests to your project (the released SPA always talks to its own origin —
+its bundled public anon key is rewritten to yours by the gateway, real session
+JWTs pass through untouched). Re-running the installer with new values is safe
+and idempotent.
+
+Then open `http://<host>/` (Caddy on `:80`), sign up, add cloud accounts, create
+your first link.
+
+**Security note**: the console is plain HTTP behind Caddy (mpf-server itself
+listens on loopback `:8080` when the auth gateway is installed). For HTTPS,
+point a domain at the host and replace `:80` in `/etc/caddy/Caddyfile` with the
+domain — Caddy then fetches certificates automatically. Gateway agents need
+TCP `8883` reachable from the internet.
 
 ## Supported clouds
 
