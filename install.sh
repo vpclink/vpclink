@@ -188,7 +188,8 @@ systemctl restart emqx
 log "Waiting for EMQX dashboard (127.0.0.1:18083)"
 EMQX_OK=""
 for i in $(seq 1 45); do
-  if curl -fsS -o /dev/null -u admin:public http://127.0.0.1:18083/api/v5/authentication 2>/dev/null; then
+  # /api/v5/status needs no auth and returns 200 once the node is fully up.
+  if curl -fsS -o /dev/null http://127.0.0.1:18083/api/v5/status 2>/dev/null; then
     EMQX_OK=1; break
   fi
   sleep 2
@@ -200,13 +201,37 @@ if [ -s "$MPF_ETC_DIR/.emqx-api-key" ] && [ -s "$MPF_ETC_DIR/.emqx-api-secret" ]
   EMQX_API_KEY=$(cat "$MPF_ETC_DIR/.emqx-api-key")
   EMQX_API_SECRET=$(cat "$MPF_ETC_DIR/.emqx-api-secret")
 else
-  # Singular endpoint /api/v5/api_key — the plural variant is broken in 5.8.x.
-  EMQX_RESP=$(curl -fsS -u admin:public -X POST http://127.0.0.1:18083/api/v5/api_key \
+  # EMQX 5.8 does not accept default dashboard credentials over the API.
+  # Bootstrap: reset the dashboard admin password locally (emqx ctl runs
+  # against the local node without auth), log in for a bearer token, then
+  # create the API key via the singular /api/v5/api_key endpoint (the
+  # plural variant is broken in 5.8.x).
+  EMQX_CTL=$(command -v emqx || echo /usr/lib/emqx/bin/emqx)
+  DASH_PASS=$(openssl rand -hex 12)
+  "$EMQX_CTL" ctl admins passwd admin "$DASH_PASS" >/dev/null \
+    || die "cannot reset EMQX dashboard admin password (emqx ctl admins)"
+  printf '%s' "$DASH_PASS" > "$MPF_ETC_DIR/.emqx-dashboard"
+  chmod 600 "$MPF_ETC_DIR/.emqx-dashboard"
+  TOKEN=$(curl -fsS -X POST http://127.0.0.1:18083/api/v5/login \
     -H 'Content-Type: application/json' \
+    -d "{\"username\":\"admin\",\"password\":\"${DASH_PASS}\"}" \
+    | grep -oP '"token":"\K[^"]+')
+  [ -n "$TOKEN" ] || die "EMQX dashboard login failed after password reset"
+  EMQX_RESP=$(curl -sS -w '\n%{http_code}' -X POST http://127.0.0.1:18083/api/v5/api_key \
+    -H "Authorization: Bearer ${TOKEN}" -H 'Content-Type: application/json' \
     -d '{"name":"mpf-prov","desc":"VPCLink gateway credential provisioning","enable":true}')
-  EMQX_API_KEY=$(printf '%s' "$EMQX_RESP" | grep -oP '"api_key"\s*:\s*"\K[^"]+' || true)
-  EMQX_API_SECRET=$(printf '%s' "$EMQX_RESP" | grep -oP '"(?:api_secret|secret)"\s*:\s*"\K[^"]+' || true)
-  [ -n "$EMQX_API_KEY" ] && [ -n "$EMQX_API_SECRET" ] || die "cannot parse EMQX api_key response: ${EMQX_RESP}"
+  if [ "$(printf '%s' "$EMQX_RESP" | tail -n1)" != "200" ]; then
+    # Key exists but its secret is lost (files absent) — delete and recreate.
+    curl -fsS -X DELETE http://127.0.0.1:18083/api/v5/api_key/mpf-prov \
+      -H "Authorization: Bearer ${TOKEN}" >/dev/null || true
+    EMQX_RESP=$(curl -fsS -w '\n%{http_code}' -X POST http://127.0.0.1:18083/api/v5/api_key \
+      -H "Authorization: Bearer ${TOKEN}" -H 'Content-Type: application/json' \
+      -d '{"name":"mpf-prov","desc":"VPCLink gateway credential provisioning","enable":true}')
+  fi
+  EMQX_BODY=$(printf '%s' "$EMQX_RESP" | sed '$d')
+  EMQX_API_KEY=$(printf '%s' "$EMQX_BODY" | grep -oP '"api_key"\s*:\s*"\K[^"]+' || true)
+  EMQX_API_SECRET=$(printf '%s' "$EMQX_BODY" | grep -oP '"(?:api_secret|secret)"\s*:\s*"\K[^"]+' || true)
+  [ -n "$EMQX_API_KEY" ] && [ -n "$EMQX_API_SECRET" ] || die "cannot parse EMQX api_key response: ${EMQX_BODY}"
   printf '%s' "$EMQX_API_KEY" > "$MPF_ETC_DIR/.emqx-api-key"
   printf '%s' "$EMQX_API_SECRET" > "$MPF_ETC_DIR/.emqx-api-secret"
   chmod 600 "$MPF_ETC_DIR/.emqx-api-key" "$MPF_ETC_DIR/.emqx-api-secret"
@@ -374,7 +399,8 @@ cat <<EOF
    reverse proxy (nginx/caddy) before exposing to the internet,
    or restrict :8080 to trusted networks.
  - Gateway agents need TCP 8883 reachable (e.g. ufw allow 8883/tcp).
- - The EMQX dashboard API is loopback-only (127.0.0.1:18083).
+ - The EMQX dashboard API is loopback-only (127.0.0.1:18083);
+   its admin password is in ${MPF_ETC_DIR}/.emqx-dashboard (root-only).
  - Database backups: /var/backups/mpf (daily, 7-day retention).
 ============================================================
 EOF
